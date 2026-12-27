@@ -75,6 +75,15 @@ const projects = [
     demoUrl: "https://kebs-web.christiantazma77.workers.dev/",
     githubUrl: "https://github.com/kebs123/atf.git",
   },
+  {
+    id: 9,
+    title: "Fast Pass GMS",
+    description: "A security-based application for estates to avoid uninvited intruders.",
+    image: "/fastpass.png",
+    tags: ["Typescript", "Next.js", "TailwindCSS", "PostGreSQL"],
+    demoUrl: "https://fast-pass-rose.vercel.app/",
+    githubUrl: "https://github.com/Morganmuchira925/Fast-Pass.git",
+  }
 ];
 
 export const ProjectsSection = () => {
