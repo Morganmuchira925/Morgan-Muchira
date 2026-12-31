@@ -18,6 +18,7 @@ export const ContactSection = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
 
     setIsSubmitting(true);
 
@@ -26,14 +27,15 @@ export const ContactSection = () => {
         title: "Message sent!",
         description: "Thank you for your message. I'll get back to you soon.",
       });
+      form.reset();
       setIsSubmitting(false);
-    }, 1500);
+    }, 1200);
   };
   return (
     <section id="contact" className="py-24 px-4 relative bg-secondary/30">
       <div className="container mx-auto max-w-5xl">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-          Get In <span className="text-primary"> Touch</span>
+          Get In <span className="text-primary">Touch</span>
         </h2>
 
         <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
@@ -41,20 +43,19 @@ export const ContactSection = () => {
           I'm always open to discussing new opportunities.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
           <div className="space-y-8">
             <h3 className="text-2xl font-semibold mb-6 text-center">
-              {" "}
               Contact Information
             </h3>
 
             <div className="space-y-6 flex flex-col items-center">
               <div className="flex flex-col items-center space-y-2 w-full max-w-xs">
                 <div className="p-3 rounded-full bg-primary/10">
-                  <Mail className="h-6 w-6 text-primary" />{" "}
+                  <Mail className="h-6 w-6 text-primary" />
                 </div>
                 <div className="text-center">
-                  <h4 className="font-medium"> Email</h4>
+                  <h4 className="font-medium">Email</h4>
                   <a
                     href="mailto:muchiramorgan01@gmail.com"
                     className="text-muted-foreground hover:text-primary transition-colors"
@@ -65,12 +66,12 @@ export const ContactSection = () => {
               </div>
               <div className="flex flex-col items-center space-y-2 w-full max-w-xs">
                 <div className="p-3 rounded-full bg-primary/10">
-                  <Phone className="h-6 w-6 text-primary" />{" "}
+                  <Phone className="h-6 w-6 text-primary" />
                 </div>
                 <div className="text-center">
-                  <h4 className="font-medium"> Phone</h4>
+                  <h4 className="font-medium">Phone</h4>
                   <a
-                    href="tel:+11234567890"
+                    href="tel:+254111487786"
                     className="text-muted-foreground hover:text-primary transition-colors"
                   >
                     +254 (111) 487-786
@@ -79,49 +80,67 @@ export const ContactSection = () => {
               </div>
               <div className="flex flex-col items-center space-y-2 w-full max-w-xs">
                 <div className="p-3 rounded-full bg-primary/10">
-                  <MapPin className="h-6 w-6 text-primary" />{" "}
+                  <MapPin className="h-6 w-6 text-primary" />
                 </div>
                 <div className="text-center">
-                  <h4 className="font-medium"> Location</h4>
-                  <a className="text-muted-foreground hover:text-primary transition-colors">
-                    Nairobi, Kenya
-                  </a>
+                  <h4 className="font-medium">Location</h4>
+                  <span className="text-muted-foreground">Nairobi, Kenya</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-8">
-              <h4 className="font-medium mb-4"> Connect With Me</h4>
-              <div className="flex space-x-4 justify-center">
-                <a href="https://www.linkedin.com/in/morgan-muchira-753105266/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3BUwkTMTuOTI2W7%2BzDmXXC%2Fg%3D%3D" target="_blank">
-                  <Linkedin />
+            <div className="pt-4">
+              <h4 className="font-medium mb-4">Connect With Me</h4>
+              <div className="flex space-x-3 justify-center">
+                <a
+                  href="https://www.linkedin.com/in/morgan-muchira-753105266/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="p-2.5 rounded-full bg-card border border-border/70 text-foreground/80 hover:text-primary hover:border-primary/50 transition-colors"
+                >
+                  <Linkedin size={20} />
                 </a>
-                <a href="https://x.com/Capi4905" target="_blank">
-                  <Twitter />
+                <a
+                  href="https://x.com/Capi4905"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X (Twitter)"
+                  className="p-2.5 rounded-full bg-card border border-border/70 text-foreground/80 hover:text-primary hover:border-primary/50 transition-colors"
+                >
+                  <Twitter size={20} />
                 </a>
-                <a href="https://www.instagram.com/_crimson._void/" target="_blank">
-                  <Instagram />
+                <a
+                  href="https://www.instagram.com/_crimson._void/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="p-2.5 rounded-full bg-card border border-border/70 text-foreground/80 hover:text-primary hover:border-primary/50 transition-colors"
+                >
+                  <Instagram size={20} />
                 </a>
-                <a href="#" target="_blank">
-                  <Twitch />
+                <a
+                  href="#"
+                  aria-label="Twitch"
+                  className="p-2.5 rounded-full bg-card border border-border/70 text-foreground/80 hover:text-primary hover:border-primary/50 transition-colors"
+                >
+                  <Twitch size={20} />
                 </a>
               </div>
             </div>
           </div>
 
-          <div
-            className="bg-card p-8 rounded-lg shadow-xs"
-            onSubmit={handleSubmit}
-          >
-            <h3 className="text-2xl font-semibold mb-6"> Send a Message</h3>
+          <div className="bg-card border border-border/60 p-8 rounded-xl shadow-xs text-left">
+            <h3 className="text-2xl font-semibold mb-6 text-center">
+              Send a Message
+            </h3>
 
-            <form className="space-y-6">
+            <form className="space-y-5" onSubmit={handleSubmit}>
               <div>
                 <label
                   htmlFor="name"
                   className="block text-sm font-medium mb-2"
                 >
-                  {" "}
                   Your Name
                 </label>
                 <input
@@ -129,8 +148,8 @@ export const ContactSection = () => {
                   id="name"
                   name="name"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary"
-                  placeholder="Joe Biden..."
+                  className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground/70 focus:outline-hidden focus:ring-2 focus:ring-primary transition-shadow"
+                  placeholder="John Doe"
                 />
               </div>
 
@@ -139,7 +158,6 @@ export const ContactSection = () => {
                   htmlFor="email"
                   className="block text-sm font-medium mb-2"
                 >
-                  {" "}
                   Your Email
                 </label>
                 <input
@@ -147,8 +165,8 @@ export const ContactSection = () => {
                   id="email"
                   name="email"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary"
-                  placeholder="johndoe@gmail.com"
+                  className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground/70 focus:outline-hidden focus:ring-2 focus:ring-primary transition-shadow"
+                  placeholder="johndoe@example.com"
                 />
               </div>
 
@@ -157,14 +175,14 @@ export const ContactSection = () => {
                   htmlFor="message"
                   className="block text-sm font-medium mb-2"
                 >
-                  {" "}
                   Your Message
                 </label>
                 <textarea
                   id="message"
                   name="message"
+                  rows={4}
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary resize-none"
+                  className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground/70 focus:outline-hidden focus:ring-2 focus:ring-primary resize-none transition-shadow"
                   placeholder="Hello, I'd like to talk about..."
                 />
               </div>
@@ -173,7 +191,7 @@ export const ContactSection = () => {
                 type="submit"
                 disabled={isSubmitting}
                 className={cn(
-                  "cosmic-button w-full flex items-center justify-center gap-2"
+                  "cosmic-button w-full flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                 )}
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
