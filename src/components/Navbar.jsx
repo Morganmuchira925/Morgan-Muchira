@@ -109,7 +109,7 @@ export const Navbar = () => {
             href="#hero"
             onClick={handleNavItemClick}
           >
-            <span className="text-glow text-foreground">Morgan's</span>&nbsp;Portfolio
+            <span className="text-glow text-foreground">Captain</span>&nbsp;Dev
           </a>
 
           <div className="flex items-center space-x-2 md:space-x-4">
